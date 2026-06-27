@@ -1,4 +1,3 @@
-from pathlib import Path
 from stockbacktest.prompts import load_prompt
 
 

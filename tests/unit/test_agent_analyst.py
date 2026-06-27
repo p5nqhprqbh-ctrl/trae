@@ -1,7 +1,6 @@
 import json
 from datetime import date
 import pandas as pd
-import pytest
 from stockbacktest.agents.analyst import Analyst
 from stockbacktest.llm.provider import LLMResponse, TokenUsage
 from stockbacktest.llm.providers.mock import MockLLMProvider

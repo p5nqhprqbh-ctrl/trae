@@ -1,5 +1,4 @@
 """Strategy Coder agent: StrategySpec → 可执行 StrategyCode(沙箱自检闭环)。"""
-import json
 from datetime import date
 from pathlib import Path
 
@@ -77,7 +76,7 @@ class Coder(BaseAgent):
             parts.append(f"\nPrevious diagnosis (apply suggested changes):\n"
                          f"{prev_diagnosis.model_dump_json(indent=2)}")
         if errors:
-            parts.append(f"\nPrevious attempt failed with errors:\n" +
+            parts.append("\nPrevious attempt failed with errors:\n" +
                          "\n".join(f"- {e}" for e in errors) +
                          "\nPlease fix and regenerate.")
         return "\n".join(parts)

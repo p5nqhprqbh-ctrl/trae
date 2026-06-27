@@ -1,6 +1,5 @@
 import json
 from datetime import date
-from pathlib import Path
 import pytest
 from stockbacktest.agents.coder import Coder
 from stockbacktest.llm.provider import LLMResponse, TokenUsage

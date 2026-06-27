@@ -19,6 +19,16 @@ from stockbacktest.llm.providers.mock import MockLLMProvider
 # Agents (Plan 2)
 from stockbacktest.agents.base import BaseAgent
 
+# Agents (Plan 3)
+from stockbacktest.agents.analyst import Analyst
+from stockbacktest.agents.coder import Coder
+from stockbacktest.agents.planner import Planner
+from stockbacktest.agents.reporter import Reporter
+
+# Models (Plan 3)
+from stockbacktest.models.diagnosis import Diagnosis, Issue
+from stockbacktest.models.strategy_code import StrategyCode
+
 # Sandbox (Plan 2)
 from stockbacktest.sandbox import (
     SandboxPipeline, SandboxResult,
@@ -41,4 +51,8 @@ __all__ = [
     "SandboxPipeline", "SandboxResult",
     "DryRunRunner", "DryRunResult",
     "ASTValidator", "ValidationResult",
+    # Plan 3 - Agents
+    "Planner", "Coder", "Analyst", "Reporter",
+    # Plan 3 - Models
+    "Diagnosis", "Issue", "StrategyCode",
 ]

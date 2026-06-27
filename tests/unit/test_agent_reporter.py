@@ -1,11 +1,10 @@
-from datetime import date, datetime
+from datetime import date
 import pandas as pd
-import pytest
 from stockbacktest.agents.reporter import Reporter
 from stockbacktest.llm.provider import LLMResponse, TokenUsage
 from stockbacktest.llm.providers.mock import MockLLMProvider
 from stockbacktest.models.diagnosis import Diagnosis
-from stockbacktest.models.result import BacktestResult, PerformanceMetrics, Trade
+from stockbacktest.models.result import BacktestResult, PerformanceMetrics
 from stockbacktest.models.strategy import StrategySpec
 
 
