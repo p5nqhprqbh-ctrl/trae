@@ -19,12 +19,9 @@ class Broker:
         self._last_buy_fill_date: dict[str, date] = {}
 
     def submit(self, intents: list[OrderIntent]) -> None:
-        """T 日提交:经风控过滤后进入 new_orders(次日撮合)。"""
+        """T 日提交:经风控过滤后进入 new_orders(次日撮合)。
+        T+1 冻结检查在 process_pending 中按成交日判断。"""
         for oi in intents:
-            # T+1 检查:卖出标的若当日才买入,冻结
-            if oi.direction == "sell":
-                last_buy = self._last_buy_fill_date.get(oi.symbol)
-                # 检查将在 process_pending 中按成交日判断
             approved = self.risk_mgr.check(oi, portfolio=self._peek_portfolio())
             if approved is not None:
                 self._new_orders.append(approved)

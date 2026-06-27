@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date
 import pytest
 from stockbacktest.engine.broker import Broker
 from stockbacktest.engine.portfolio import Portfolio

@@ -1,10 +1,8 @@
-from datetime import date
 import numpy as np
 import pandas as pd
 import pytest
 from stockbacktest.engine.metrics import MetricsCalc
-from stockbacktest.models.engine import Fill
-from stockbacktest.models.result import PerformanceMetrics, Trade
+from stockbacktest.models.result import Trade
 
 
 def _equity_series(returns: list[float], start=1_000_000.0):

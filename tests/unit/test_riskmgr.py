@@ -1,4 +1,3 @@
-from datetime import date
 import pytest
 from stockbacktest.engine.riskmgr import RiskMgr
 from stockbacktest.engine.portfolio import Portfolio

@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date
 import pytest
 from stockbacktest.engine.matcher import Matcher
 from stockbacktest.models.engine import Bar, OrderIntent
