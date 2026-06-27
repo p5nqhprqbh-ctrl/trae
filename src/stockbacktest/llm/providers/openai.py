@@ -74,7 +74,6 @@ class OpenAIProvider(LLMProvider):
     def _parse(self, raw) -> LLMResponse:
         choice = raw.choices[0]
         content = choice.message.content or ""
-        tool_calls = []
         # 简化:不解析 tool_calls(本期 agents 不强依赖)
         usage = raw.usage
         return LLMResponse(

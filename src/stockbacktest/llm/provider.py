@@ -1,4 +1,5 @@
 """LLM 消息、响应与工具调用数据模型。"""
+from abc import ABC, abstractmethod
 from typing import Any, Literal
 
 from pydantic import BaseModel, field_validator
@@ -40,9 +41,6 @@ class LLMResponse(BaseModel):
     usage: TokenUsage
     tool_calls: list[ToolCall] = []
     raw: dict[str, Any] = {}      # 原始 provider 响应,供调试
-
-
-from abc import ABC, abstractmethod
 
 
 class LLMProvider(ABC):

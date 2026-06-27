@@ -1,7 +1,9 @@
+import inspect
+
 import pytest
-from pydantic import ValidationError
+from pydantic import BaseModel as PydBaseModel, ValidationError
 from stockbacktest.llm.provider import (
-    Message, LLMResponse, ToolCall, TokenUsage,
+    LLMProvider, Message, LLMResponse, ToolCall, TokenUsage,
 )
 
 
@@ -43,17 +45,11 @@ def test_tool_call():
     assert tc.arguments["symbol"] == "000001.SZ"
 
 
-import inspect
-from stockbacktest.llm.provider import LLMProvider
-from pydantic import BaseModel as PydBaseModel
-
-
 class _DummySchema(PydBaseModel):
     answer: str
 
 
 def test_llm_provider_is_abstract():
-    import abc
     assert inspect.isabstract(LLMProvider)
     with pytest.raises(TypeError):
         LLMProvider()  # type: ignore[abstract]

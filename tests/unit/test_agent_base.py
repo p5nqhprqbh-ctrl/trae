@@ -1,7 +1,7 @@
 import pytest
 from pydantic import BaseModel
 from stockbacktest.agents.base import BaseAgent
-from stockbacktest.llm.provider import LLMProvider, Message, LLMResponse, TokenUsage
+from stockbacktest.llm.provider import LLMResponse, TokenUsage
 from stockbacktest.llm.providers.mock import MockLLMProvider
 
 

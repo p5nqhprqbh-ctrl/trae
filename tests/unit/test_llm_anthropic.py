@@ -1,5 +1,4 @@
 from unittest.mock import MagicMock
-import pytest
 from stockbacktest.llm.provider import LLMProvider, Message
 from stockbacktest.llm.providers.anthropic import AnthropicProvider
 

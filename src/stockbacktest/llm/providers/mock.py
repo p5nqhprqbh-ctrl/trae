@@ -1,5 +1,5 @@
 """MockLLMProvider:按预设脚本返回响应,供测试。CI 中绝不调真实 LLM。"""
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from stockbacktest.llm.provider import (

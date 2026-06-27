@@ -1,7 +1,6 @@
-import json
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 import pytest
-from stockbacktest.llm.provider import LLMResponse, Message
+from stockbacktest.llm.provider import Message
 from stockbacktest.llm.providers.openai import OpenAIProvider
 
 

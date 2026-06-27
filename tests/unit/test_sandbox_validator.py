@@ -1,4 +1,3 @@
-import pytest
 from stockbacktest.sandbox.validator import ASTValidator, ValidationResult
 
 
