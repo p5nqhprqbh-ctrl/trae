@@ -41,3 +41,28 @@ def test_tool_call():
     tc = ToolCall(name="get_price", arguments={"symbol": "000001.SZ"})
     assert tc.name == "get_price"
     assert tc.arguments["symbol"] == "000001.SZ"
+
+
+import inspect
+from stockbacktest.llm.provider import LLMProvider
+from pydantic import BaseModel as PydBaseModel
+
+
+class _DummySchema(PydBaseModel):
+    answer: str
+
+
+def test_llm_provider_is_abstract():
+    import abc
+    assert inspect.isabstract(LLMProvider)
+    with pytest.raises(TypeError):
+        LLMProvider()  # type: ignore[abstract]
+
+
+def test_llm_provider_has_complete_method():
+    assert hasattr(LLMProvider, "complete")
+    sig = inspect.signature(LLMProvider.complete)
+    params = list(sig.parameters)
+    # 子类需实现 complete(messages, model, ...)
+    assert "messages" in params
+    assert "model" in params
